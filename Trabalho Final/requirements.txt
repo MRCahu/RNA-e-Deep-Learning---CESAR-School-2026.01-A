@@ -1,0 +1,14 @@
+# Ambiente validado: Python 3.11.9, Windows, CPU.
+# Em Colab, a seleção de wheels de GPU depende do runtime disponibilizado.
+torch==2.7.0
+numpy==2.2.4
+pandas==2.2.3
+scikit-learn==1.6.1
+matplotlib==3.10.1
+ipython==9.1.0
+ipykernel==6.29.5
+nbformat==5.10.4
+nbclient==0.10.2
+nbconvert==7.16.6
+jupyter-client==8.6.3
+traitlets==5.14.3

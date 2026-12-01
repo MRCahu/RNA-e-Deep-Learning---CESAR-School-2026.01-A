@@ -1,0 +1,13 @@
+# Fonte bruta original e downloads mutáveis
+auto_infracao_csv.zip
+dados/auto_infracao_csv.zip
+dados/*.part
+# Ambientes e arquivos locais
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+# Prévia local de revisão: o notebook é o documento de entrega
+previa_notebook.html
+# O recorte congelado, resultados e artefatos finais são intencionais.

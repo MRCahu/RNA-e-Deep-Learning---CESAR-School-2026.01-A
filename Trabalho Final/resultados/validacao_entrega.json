@@ -1,0 +1,283 @@
+{
+  "status": "aprovado_nas_verificacoes_executadas",
+  "notebook_sha256": "4777f3233e9eccff2172efaa0bc29a4fd13501f8040267cf2489f6064eb3e45f",
+  "total_verificacoes": 37,
+  "originais_locais_verificados": 6,
+  "verificacoes": [
+    {
+      "verificacao": "Formato nbformat válido",
+      "aprovada": true,
+      "evidencia": "4"
+    },
+    {
+      "verificacao": "Sintaxe das células",
+      "aprovada": true,
+      "evidencia": 22
+    },
+    {
+      "verificacao": "Execução sequencial completa",
+      "aprovada": true,
+      "evidencia": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    {
+      "verificacao": "Ausência de erros de execução",
+      "aprovada": true,
+      "evidencia": 0
+    },
+    {
+      "verificacao": "Sem falha de convergência",
+      "aprovada": true,
+      "evidencia": []
+    },
+    {
+      "verificacao": "Primeiro bloco solicitado pelo professor",
+      "aprovada": true,
+      "evidencia": "ibama-000-e5654f47"
+    },
+    {
+      "verificacao": "Arquitetura sem convolução",
+      "aprovada": true,
+      "evidencia": "MLP 128 → 64 → 2"
+    },
+    {
+      "verificacao": "Reflexão após treinamento",
+      "aprovada": true,
+      "evidencia": "Seção 12"
+    },
+    {
+      "verificacao": "Hash do recorte congelado",
+      "aprovada": true,
+      "evidencia": "9d8d037a73d1117519c8d27061a62d94715ab10b43d95e5666a3bdfeb242dac4"
+    },
+    {
+      "verificacao": "Origem do recorte",
+      "aprovada": true,
+      "evidencia": "0dd7885adad5d782a321db3387733050f516c14aa10db60b00490d12bf520a6c"
+    },
+    {
+      "verificacao": "Ajuste do preparador somente no treino",
+      "aprovada": true,
+      "evidencia": 115036
+    },
+    {
+      "verificacao": "Atributos sem alvo e identificadores",
+      "aprovada": true,
+      "evidencia": 120
+    },
+    {
+      "verificacao": "Partições sem interseção de componentes",
+      "aprovada": true,
+      "evidencia": 0
+    },
+    {
+      "verificacao": "Partições cobrem a coorte",
+      "aprovada": true,
+      "evidencia": {
+        "treino": {
+          "autos": 115036,
+          "grupos": 106042,
+          "sha256_identidades_ordenadas": "e82b0db7b850aca1b90f324b2a04e5a314755a7fa1f9e4240cab173c9732637e"
+        },
+        "validacao": {
+          "autos": 24547,
+          "grupos": 22723,
+          "sha256_identidades_ordenadas": "8a2c47c8eb92e39ff2537a8ee9c206a2ed84ed49ee7907e0eeb9deeb38f3ff3a"
+        },
+        "teste": {
+          "autos": 24869,
+          "grupos": 22724,
+          "sha256_identidades_ordenadas": "d8a1a2e8aaed1505d128435608059aa9181dcd16adc0712a3c6bca72ae2e2b56"
+        }
+      }
+    },
+    {
+      "verificacao": "Pipeline recarregado do disco",
+      "aprovada": true,
+      "evidencia": true
+    },
+    {
+      "verificacao": "Definição da perda independe dos lotes",
+      "aprovada": true,
+      "evidencia": true
+    },
+    {
+      "verificacao": "Classes por escore",
+      "aprovada": true,
+      "evidencia": 24869
+    },
+    {
+      "verificacao": "Matriz de confusão independente",
+      "aprovada": true,
+      "evidencia": [
+        [
+          16643,
+          2365
+        ],
+        [
+          624,
+          5237
+        ]
+      ]
+    },
+    {
+      "verificacao": "Métricas principais recomputadas",
+      "aprovada": true,
+      "evidencia": {
+        "acuracia": 0.8798102054766979,
+        "precisao_positiva": 0.6888976585109182,
+        "recall_positivo": 0.893533526701928,
+        "f1_macro": 0.8477928793073166
+      }
+    },
+    {
+      "verificacao": "Tamanho do teste",
+      "aprovada": true,
+      "evidencia": 24869
+    },
+    {
+      "verificacao": "Coorte equivalente: ZIP e recorte",
+      "aprovada": true,
+      "evidencia": 164452
+    },
+    {
+      "verificacao": "Partições equivalentes: ZIP e recorte",
+      "aprovada": true,
+      "evidencia": "Contagens e componentes por partição"
+    },
+    {
+      "verificacao": "Matriz equivalente: ZIP e recorte",
+      "aprovada": true,
+      "evidencia": [
+        [
+          16643,
+          2365
+        ],
+        [
+          624,
+          5237
+        ]
+      ]
+    },
+    {
+      "verificacao": "Métricas equivalentes: ZIP e recorte",
+      "aprovada": true,
+      "evidencia": "Todos os quatro modelos do teste principal"
+    },
+    {
+      "verificacao": "Métricas temporais equivalentes: ZIP e recorte",
+      "aprovada": true,
+      "evidencia": "Todas as métricas do teste temporal"
+    },
+    {
+      "verificacao": "Restauração da época pelo critério declarado",
+      "aprovada": true,
+      "evidencia": 24
+    },
+    {
+      "verificacao": "Validação do estado restaurado",
+      "aprovada": true,
+      "evidencia": 0.8480548457396497
+    },
+    {
+      "verificacao": "Pesos compatíveis com o esquema salvo",
+      "aprovada": true,
+      "evidencia": {
+        "fc1.weight": [
+          128,
+          120
+        ],
+        "fc1.bias": [
+          128
+        ],
+        "fc2.weight": [
+          64,
+          128
+        ],
+        "fc2.bias": [
+          64
+        ],
+        "fc3.weight": [
+          2,
+          64
+        ],
+        "fc3.bias": [
+          2
+        ]
+      }
+    },
+    {
+      "verificacao": "Integridade do artefato mlp_ibama_final.pt",
+      "aprovada": true,
+      "evidencia": "60f1e50508c45bdc07418a8b160db6ee478ff5cf9cfb2045fbf29c6da1e1500d"
+    },
+    {
+      "verificacao": "Integridade do artefato preprocessamento.json",
+      "aprovada": true,
+      "evidencia": "9eedb1f9cb6ecb7ea23bc5417d057b89ce4ebecabb9787106d7856ff0e6e9c19"
+    },
+    {
+      "verificacao": "Original preservado: Trabalho_Final_IBAMA_MLP_Mauro_Cahu.ipynb",
+      "aprovada": true,
+      "evidencia": "7340ab04d18b57d812ecddc2768b5d52e0ed14331590b944edde93f0cf43bba5"
+    },
+    {
+      "verificacao": "Original preservado: Trabalho_Final_IBAMA_MLP_Mauro_Cahu_2.ipynb",
+      "aprovada": true,
+      "evidencia": "7a68302ee06b44ae30efa9537cecccb9624ed8fcbb2c3a2b6111cdfeb73f05bc"
+    },
+    {
+      "verificacao": "Original preservado: auto_infracao_csv.zip",
+      "aprovada": true,
+      "evidencia": "0dd7885adad5d782a321db3387733050f516c14aa10db60b00490d12bf520a6c"
+    },
+    {
+      "verificacao": "Original preservado: mlp_autos_infracao.pt",
+      "aprovada": true,
+      "evidencia": "22c5868579c2273b1bc88d8d84032a24cf78259bfb17f933c586f2db1c816cfd"
+    },
+    {
+      "verificacao": "Original preservado: orientacoes_do_professor.txt",
+      "aprovada": true,
+      "evidencia": "f2b727328f9da40dda54ce4307f7af6d8f15b219c0d9237065eaed29fe07c9cd"
+    },
+    {
+      "verificacao": "Original preservado: minhas_orientacoes.txt",
+      "aprovada": true,
+      "evidencia": "b3050061c18af28cd8135e3ed0c96805c983e77a19515902ff726bebb4f737d6"
+    },
+    {
+      "verificacao": "Arquivos abaixo do limite comum do GitHub",
+      "aprovada": true,
+      "evidencia": "100 MiB por arquivo"
+    }
+  ],
+  "escopo_publicacao": "Este script verifica os arquivos locais; a publicação é conferida separadamente no GitHub",
+  "limites": [
+    "Inspeção visual registrada separadamente após renderização.",
+    "Validação externa de rótulos e uso prospectivo não foram demonstrados.",
+    "A autoria e a reflexão pessoal permanecem sob responsabilidade do integrante."
+  ]
+}

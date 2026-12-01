@@ -1,0 +1,141 @@
+{
+  "dataset": "Fiscalização — Auto de Infração (Ibama)",
+  "url_zip": "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SIFISC/auto_infracao/auto_infracao/auto_infracao_csv.zip",
+  "sha256_zip": "0dd7885adad5d782a321db3387733050f516c14aa10db60b00490d12bf520a6c",
+  "bytes_zip": 123898852,
+  "anos": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "tipo_entrada": "Recorte congelado derivado do ZIP declarado",
+  "sha256_entrada": "9d8d037a73d1117519c8d27061a62d94715ab10b43d95e5666a3bdfeb242dac4",
+  "atualizacao_fonte": [
+    "2026-11-27 01:29:16"
+  ],
+  "min_data_auto": "2015-01-02 08:49:00",
+  "max_data_auto": "2026-11-26 18:37:08",
+  "registros_brutos": 177212,
+  "registros_elegiveis": 164452,
+  "fluxo_elegibilidade": [
+    {
+      "etapa": "Carregamento 2015–2026",
+      "excluidos": 0,
+      "restantes": 177212
+    },
+    {
+      "etapa": "flag_cancelamento_ou_desconhecida",
+      "excluidos": 12725,
+      "restantes": 164487
+    },
+    {
+      "etapa": "status_sicafi_invalido",
+      "excluidos": 0,
+      "restantes": 164487
+    },
+    {
+      "etapa": "status_aie_invalido",
+      "excluidos": 35,
+      "restantes": 164452
+    }
+  ],
+  "qualidade_numerica": [
+    {
+      "campo": "VAL_AUTO_INFRACAO",
+      "falhas_em_nao_ausentes": 0,
+      "negativos": 0,
+      "zeros_observados": 428
+    },
+    {
+      "campo": "QT_AREA",
+      "falhas_em_nao_ausentes": 0,
+      "negativos": 0,
+      "zeros_observados": 66
+    }
+  ],
+  "duplicados_identidade": 0,
+  "repeticoes_atributos_alvo": 1836,
+  "origem_registros": {
+    "AI-e Aplicativo": 87786,
+    "SICAFI": 75822,
+    "AI-e Cadastro de Formulários": 844
+  },
+  "particoes_principais": {
+    "treino": {
+      "autos": 115036,
+      "grupos": 106042,
+      "sha256_identidades_ordenadas": "e82b0db7b850aca1b90f324b2a04e5a314755a7fa1f9e4240cab173c9732637e"
+    },
+    "validacao": {
+      "autos": 24547,
+      "grupos": 22723,
+      "sha256_identidades_ordenadas": "8a2c47c8eb92e39ff2537a8ee9c206a2ed84ed49ee7907e0eeb9deeb38f3ff3a"
+    },
+    "teste": {
+      "autos": 24869,
+      "grupos": 22724,
+      "sha256_identidades_ordenadas": "d8a1a2e8aaed1505d128435608059aa9181dcd16adc0712a3c6bca72ae2e2b56"
+    }
+  },
+  "particoes_temporais": {
+    "treino": {
+      "autos": 122952,
+      "grupos": 110092,
+      "sha256_identidades_ordenadas": "ad770939069ef6ee5026f736e0b45411f085c79bd1aacea67db68ac5975a22b4"
+    },
+    "validacao": {
+      "autos": 11665,
+      "grupos": 11644,
+      "sha256_identidades_ordenadas": "98c65bd7f2a597d90f24a0a5fbed33fc9600b613bdffaaf61f5811f38f866388"
+    },
+    "teste": {
+      "autos": 15555,
+      "grupos": 15509,
+      "sha256_identidades_ordenadas": "566d367631e2d1ca719fb6c9d0a97b463da3f7d46c4e06130198cc8111eb018f"
+    }
+  },
+  "intersecoes_componentes": 0,
+  "versoes": {
+    "python": "3.11.9",
+    "torch": "2.7.0+cpu",
+    "numpy": "2.2.4",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "matplotlib": "3.10.1",
+    "device": "cpu",
+    "threads_cpu": 2
+  },
+  "execucao_utc": "2026-12-01T12:02:13.020156+00:00",
+  "configuracao": {
+    "seed_principal": 1111,
+    "sementes_validacao": [
+      42,
+      2026
+    ],
+    "epocas_maximas": 40,
+    "paciencia": 8,
+    "min_delta_f1": 0.0001,
+    "lote_treino": 512,
+    "selecao": "F1-macro validação",
+    "limiar": 0.5,
+    "arquitetura": [
+      120,
+      128,
+      64,
+      2
+    ]
+  },
+  "hashes_artefatos": {
+    "mlp_ibama_final.pt": "60f1e50508c45bdc07418a8b160db6ee478ff5cf9cfb2045fbf29c6da1e1500d",
+    "preprocessamento.json": "9eedb1f9cb6ecb7ea23bc5417d057b89ce4ebecabb9787106d7856ff0e6e9c19"
+  }
+}

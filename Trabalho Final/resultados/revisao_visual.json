@@ -1,0 +1,22 @@
+{
+  "figuras_inspecionadas": 7,
+  "arquivos": [
+    "01_distribuicao_classes.png",
+    "02_evolucao_anual.png",
+    "03_ausencias.png",
+    "04_embargo_por_tipo.png",
+    "05_curvas_aprendizagem.png",
+    "06_matriz_confusao.png",
+    "07_roc_precisao_recall.png"
+  ],
+  "achados_visuais_nas_figuras": "Títulos, legendas, eixos e valores legíveis; nenhuma falha relevante observada.",
+  "html_gerado": true,
+  "imagens_embutidas_html": 7,
+  "imagens_com_texto_alternativo": 7,
+  "html_sha256": "1315548bfdd00a909fd3872667039af04821e78a5de64c4256237858b653cfeb",
+  "conferencia_completa_html_em_navegador": false,
+  "motivo": "Acesso de navegador indisponível. A alternativa pela interface nativa foi interrompida pela ferramenta por não conseguir determinar a URL atual com confiança para aplicar sua política.",
+  "escopo": "Inspeção direta das sete figuras PNG e leitura integral das células do notebook. Inspeção completa da página em navegador não concluída.",
+  "data_revisao": "2026-12-01",
+  "figuras_reexecutadas_identicas_as_inspecionadas": true
+}
