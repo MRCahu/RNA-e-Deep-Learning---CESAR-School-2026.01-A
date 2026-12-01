@@ -93,13 +93,3 @@ Os pesos e o JSON de pré-processamento são salvos em `artefatos/` e reconstru�
 | Reflexão após treinamento | Seção 12 |
 | Dataset relacionado ao Ibama e referência 4.6 | Fonte, protocolo e estrutura de treino |
 | Pasta `Trabalho Final` e link no GitHub | [Arquivo de entrega](https://github.com/MRCahu/RNA-e-Deep-Learning---CESAR-School-2026.01-A/blob/main/Trabalho%20Final/Trabalho_Final_IBAMA_MLP_Mauro_Cahu_Final.ipynb) |
-
-## Validação e autoria
-
-O treinamento e as análises foram executados integralmente com saídas próprias. A adaptação posterior de acesso aos dados para o Colab foi testada separadamente em diretório vazio; modelo, atributos, partições e resultados foram preservados. A validação externa passou em **38 verificações**, com **6 arquivos originais locais preservados**. As conferências incluem execução sequencial, ausência de erros, recomputação das métricas pela matriz, escolha da época, hashes, esquema dos pesos e reconstrução do pipeline. A inspeção visual é registrada separadamente em `resultados/revisao_visual.json`.
-
-Consolidação técnica e revisão de código com assistência de IA (Codex), sob responsabilidade e validação de Mauro Roberto Barbosa Cahu. Experimentos anteriores sem evidências reproduzíveis não foram apresentados como experiências desta versão.
-
-**Destino da entrega:** `MRCahu/RNA-e-Deep-Learning---CESAR-School-2026.01-A`, pasta `Trabalho Final`.
-
-**Limite da revisão de apresentação:** as sete figuras foram inspecionadas diretamente e a prévia HTML foi gerada com imagens embutidas e texto alternativo. A conferência completa em navegador não pôde ser concluída porque o host de navegação estava indisponível e a alternativa nativa foi interrompida pela ferramenta por não conseguir confirmar a URL atual. A prévia local `previa_notebook.html` está disponível para a revisão final e fica fora do versionamento.
