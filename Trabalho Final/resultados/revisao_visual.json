@@ -13,10 +13,35 @@
   "html_gerado": true,
   "imagens_embutidas_html": 7,
   "imagens_com_texto_alternativo": 7,
-  "html_sha256": "1315548bfdd00a909fd3872667039af04821e78a5de64c4256237858b653cfeb",
+  "html_sha256": "fa02529742cf3ad641e878a54cdbc747cc74c3836b796d85cd3e0eea0d38a2e3",
   "conferencia_completa_html_em_navegador": false,
   "motivo": "Acesso de navegador indisponível. A alternativa pela interface nativa foi interrompida pela ferramenta por não conseguir determinar a URL atual com confiança para aplicar sua política.",
   "escopo": "Inspeção direta das sete figuras PNG e leitura integral das células do notebook. Inspeção completa da página em navegador não concluída.",
   "data_revisao": "2026-12-01",
-  "figuras_reexecutadas_identicas_as_inspecionadas": true
+  "figuras_reexecutadas_identicas_as_inspecionadas": true,
+  "conferencia_colab_em_navegador": false,
+  "motivo_colab": "Host de navegador indisponível; alternativa nativa interrompida pela ferramenta por não conseguir confirmar a URL atual.",
+  "estrutura_notebook_colab": {
+    "celulas": 44,
+    "imagens_png_embutidas_verificadas": 7,
+    "dependencia_widgets_ou_javascript_externo": false,
+    "saidas_numericas_e_figuras_treinadas_preservadas": true
+  },
+  "portabilidade_dados": {
+    "data_utc": "2026-12-01T13:20:48.114068+00:00",
+    "ambiente": "kernel Python 3.11 limpo, diretório vazio; não é um runtime remoto do Colab",
+    "sha256_codigo_carregamento": "3461f035293b9c8a7e8a58b277cf7a792c6359aaf10cc8069784001c17cb112b",
+    "download_publico_em_revisao_fixa": true,
+    "hashes_conferidos": true,
+    "registros_brutos": 177212,
+    "elegiveis": 164452,
+    "preprocessamento_identico": true,
+    "predicoes_e_escores_identicos": true,
+    "acuracia": 0.8798102054766979,
+    "perda": 0.2918198636756861,
+    "reuso_local_sem_rede": true,
+    "download_corrompido_rejeitado": true,
+    "treinamento_reexecutado_nesta_etapa": false,
+    "escopo": "Obtenção da entrada, preparação e inferência dos pesos já treinados. Treinamento integral validado na etapa anterior."
+  }
 }

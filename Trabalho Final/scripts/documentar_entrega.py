@@ -76,6 +76,8 @@ Redes Neurais Artificiais e Deep Learning — CESAR School, 2026.01-A.
 
 [Abrir o notebook final](Trabalho_Final_IBAMA_MLP_Mauro_Cahu_Final.ipynb).
 
+[Abrir no Google Colab](https://colab.research.google.com/github/MRCahu/RNA-e-Deep-Learning---CESAR-School-2026.01-A/blob/main/Trabalho%20Final/Trabalho_Final_IBAMA_MLP_Mauro_Cahu_Final.ipynb). Os resultados já estão salvos para leitura sem executar. Ao reexecutar sem arquivos locais, o notebook obtém automaticamente o recorte congelado e sua proveniência, com hashes conferidos.
+
 O trabalho classifica retrospectivamente a **presença de termo de embargo vinculado ao auto** no snapshot público. Utiliza uma rede densa com duas camadas escondidas, sem convolução, seguindo o pipeline do notebook 4.6 da disciplina. Os dados são relevantes para análise de registros ambientais; as predições não determinam a necessidade jurídica de medidas administrativas.
 
 ## Resultados executados
@@ -160,7 +162,7 @@ Os pesos e o JSON de pré-processamento são salvos em `artefatos/` e reconstru�
 
 ## Validação e autoria
 
-O notebook foi executado com saídas próprias. A validação externa passou em **{v['total_verificacoes']} verificações**, com **{v['originais_locais_verificados']} arquivos originais locais preservados**. As conferências incluem execução sequencial, ausência de erros, recomputação das métricas pela matriz, escolha da época, hashes, esquema dos pesos e reconstrução do pipeline. A inspeção visual é registrada separadamente em `resultados/revisao_visual.json`.
+O treinamento e as análises foram executados integralmente com saídas próprias. A adaptação posterior de acesso aos dados para o Colab foi testada separadamente em diretório vazio; modelo, atributos, partições e resultados foram preservados. A validação externa passou em **{v['total_verificacoes']} verificações**, com **{v['originais_locais_verificados']} arquivos originais locais preservados**. As conferências incluem execução sequencial, ausência de erros, recomputação das métricas pela matriz, escolha da época, hashes, esquema dos pesos e reconstrução do pipeline. A inspeção visual é registrada separadamente em `resultados/revisao_visual.json`.
 
 Consolidação técnica e revisão de código com assistência de IA (Codex), sob responsabilidade e validação de Mauro Roberto Barbosa Cahu. Experimentos anteriores sem evidências reproduzíveis não foram apresentados como experiências desta versão.
 
@@ -193,11 +195,11 @@ O arquivo original não é redistribuído. O recorte não contém nomes ou CPF/C
 1. Se `IBAMA_ZIP` apontar para um ZIP local, o notebook o verifica e utiliza.
 2. Também procura o ZIP na pasta de dados, na pasta do notebook e na pasta pai.
 3. Na ausência do ZIP, utiliza o recorte congelado e verifica seu hash e a proveniência.
-4. Sem ambos, tenta o download oficial, que pode já ter mudado. Um hash divergente interrompe o experimento para impedir conclusões associadas a outro snapshot.
+4. Sem os arquivos locais, baixa o recorte congelado e sua proveniência da revisão fixa `1794f48a5eae6b4f4d1803fe98afab730169e7c0` deste repositório. Os hashes dos downloads são conferidos antes da leitura; um arquivo divergente interrompe a execução.
 
 Para forçar o recorte, sem mover ou alterar arquivos originais, defina `IBAMA_USAR_RECORTE=1` no ambiente antes da execução.
 
-No Colab, envie ou disponibilize o notebook, a pasta `dados` com o recorte e a pasta `fontes` com a proveniência, mantendo a estrutura. Após a publicação, clonar o repositório é outra opção. Não é necessário copiar scripts para o notebook: o código de análise e treinamento está em suas células.
+No Colab, basta abrir o notebook pelo link do README. As saídas estão salvas para leitura sem executar. Para reexecutar, rode as células em ordem: o carregamento obtém os arquivos de entrada automaticamente quando ausentes. Não é necessário montar o Google Drive, clonar o repositório nem copiar scripts. O ambiente de referência está em `../requirements.txt`; versões e hardware diferentes podem alterar os resultados numéricos.
 
 `manifesto_snapshot.json` registra entrada efetivamente usada, coorte, partições, hashes, configuração e ambiente. `dicionario_variaveis.csv` é um glossário operacional, não substitui o dicionário oficial.
 ''', encoding='utf-8')

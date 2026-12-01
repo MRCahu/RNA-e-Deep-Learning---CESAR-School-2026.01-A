@@ -46,6 +46,12 @@ def main():
     check('Arquitetura sem convolução', 'nn.Conv' not in source, 'MLP 128 → 64 → 2')
     check('Reflexão após treinamento', source.index('## 12. Reflexão') > source.index('def train('),
           'Seção 12')
+    portable_cells = [c for c in code if c.metadata.get('validacao_portabilidade')]
+    portability = portable_cells[0].metadata['validacao_portabilidade'] if portable_cells else None
+    if portability is not None:
+        check('Prova de portabilidade corresponde ao carregamento entregue',
+              len(portable_cells) == 1 and hashlib.sha256(portable_cells[0].source.encode('utf-8')).hexdigest()
+              == portability['sha256_codigo_carregamento'], portability['sha256_codigo_carregamento'])
     result = json.loads((ROOT / 'resultados' / 'resumo_resultados.json').read_text(encoding='utf-8'))
     manifest = json.loads((ROOT / 'dados' / 'manifesto_snapshot.json').read_text(encoding='utf-8'))
     meta = json.loads((ROOT / 'fontes' / 'recorte_proveniencia.json').read_text(encoding='utf-8'))
@@ -118,6 +124,7 @@ def main():
         for p in ROOT.rglob('*') if p.is_file() and '.venv' not in p.parts), '100 MiB por arquivo')
     payload = {'status': 'aprovado_nas_verificacoes_executadas', 'notebook_sha256': sha256(notebook_path),
         'total_verificacoes': len(CHECKS), 'originais_locais_verificados': originals_present,
+        'validacao_portabilidade': portability,
         'verificacoes': CHECKS, 'escopo_publicacao': 'Este script verifica os arquivos locais; a publicação é conferida separadamente no GitHub',
         'limites': ['Inspeção visual registrada separadamente após renderização.',
             'Validação externa de rótulos e uso prospectivo não foram demonstrados.',

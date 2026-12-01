@@ -25,6 +25,8 @@ md('''
 **Recurso oficial:** https://dadosabertos.ibama.gov.br/dataset/fiscalizacao-auto-de-infracao/resource/b2aba344-95df-43c0-b2ba-f4353cfd9a00
 
 **Objetivo:** classificar retrospectivamente a presença de termo de embargo vinculado ao auto no snapshot público. Rede densa (MLP), sem convolução, com duas camadas escondidas.
+
+[Abrir no Google Colab](https://colab.research.google.com/github/MRCahu/RNA-e-Deep-Learning---CESAR-School-2026.01-A/blob/main/Trabalho%20Final/Trabalho_Final_IBAMA_MLP_Mauro_Cahu_Final.ipynb)
 ''')
 md('''
 ## 1. Pergunta, escopo e critérios de avaliação
@@ -52,7 +54,11 @@ md('''
 md('''
 ## 2. Ambiente e reprodutibilidade
 
-Recomendado: Python 3.11 e as versões de `requirements.txt`. No Colab, este notebook não importa scripts do repositório; os arquivos de entrada devem ser disponibilizados conforme `dados/README.md`. O pacote inclui um recorte congelado compacto, anterior ao filtro de elegibilidade. O download oficial é mutável: seu hash também é conferido. Uma extração nova exige outro experimento, revisão da qualidade e recálculo das conclusões.
+**Para visualizar no Google Colab:** os resultados, tabelas e sete figuras já estão salvos no notebook; não é necessário conectar a um ambiente nem executar as células para lê-los.
+
+**Para reexecutar:** execute as células em ordem. Na ausência dos arquivos locais, a célula de carregamento baixa automaticamente o mesmo recorte congelado e sua proveniência de uma revisão fixa deste repositório, verificando os hashes antes da leitura. Não é necessário montar o Google Drive nem clonar o repositório. Recomenda-se CPU para a comparação com esta execução.
+
+O ambiente de referência é Python 3.11 com as versões de [requirements.txt](https://github.com/MRCahu/RNA-e-Deep-Learning---CESAR-School-2026.01-A/blob/main/Trabalho%20Final/requirements.txt). As versões do ambiente Colab podem diferir; elas são registradas pela próxima célula, e diferenças de versões ou hardware podem alterar os resultados numéricos. Uma nova extração dos dados exige outro experimento e recálculo das conclusões.
 ''')
 code('''
 import copy
@@ -173,13 +179,34 @@ candidatos += [BASE / 'dados' / 'auto_infracao_csv.zip',
 CAMINHO_ZIP = next((p for p in candidatos if p.is_file()), None)
 CAMINHO_RECORTE = BASE / 'dados' / 'recorte_modelagem_2015_2026.csv.gz'
 METADADOS_RECORTE = BASE / 'fontes' / 'recorte_proveniencia.json'
+# A revisão fixa mantém o snapshot disponível ao abrir apenas o notebook no Colab.
+URL_SNAPSHOT = ('https://raw.githubusercontent.com/MRCahu/'
+    'RNA-e-Deep-Learning---CESAR-School-2026.01-A/'
+    '1794f48a5eae6b4f4d1803fe98afab730169e7c0/Trabalho%20Final/')
+ARQUIVOS_SNAPSHOT = [
+    ('fontes/recorte_proveniencia.json', METADADOS_RECORTE,
+     '548eba811d84db839e1601049752acf7e488a30a456879cda9495351a463cd91'),
+    ('dados/recorte_modelagem_2015_2026.csv.gz', CAMINHO_RECORTE,
+     '9d8d037a73d1117519c8d27061a62d94715ab10b43d95e5666a3bdfeb242dac4')]
+
+def baixar_snapshot_verificado(relativo, destino, hash_esperado):
+    if destino.is_file():
+        return
+    temporario = destino.with_name(destino.name + '.part')
+    try:
+        urllib.request.urlretrieve(URL_SNAPSHOT + relativo, temporario)
+        if sha256_arquivo(temporario) != hash_esperado:
+            raise ValueError('Download divergente do snapshot: ' + relativo)
+        temporario.replace(destino)
+    finally:
+        temporario.unlink(missing_ok=True)
+
 if os.environ.get('IBAMA_USAR_RECORTE') == '1':
-    assert CAMINHO_RECORTE.is_file() and METADADOS_RECORTE.is_file()
     CAMINHO_ZIP = None
 if CAMINHO_ZIP is None and not (CAMINHO_RECORTE.is_file() and METADADOS_RECORTE.is_file()):
-    CAMINHO_ZIP = BASE / 'dados' / 'auto_infracao_csv.zip'
-    print('Baixando o recurso oficial; será verificado antes da leitura.')
-    urllib.request.urlretrieve(URL_ZIP, CAMINHO_ZIP)
+    print('Obtendo o recorte congelado e a proveniência; hashes serão conferidos.')
+    for relativo, destino, hash_esperado in ARQUIVOS_SNAPSHOT:
+        baixar_snapshot_verificado(relativo, destino, hash_esperado)
 hash_observado = SHA256_ESPERADO
 if CAMINHO_ZIP is not None:
     hash_entrada = sha256_arquivo(CAMINHO_ZIP)

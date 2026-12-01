@@ -17,10 +17,10 @@ O arquivo original não é redistribuído. O recorte não contém nomes ou CPF/C
 1. Se `IBAMA_ZIP` apontar para um ZIP local, o notebook o verifica e utiliza.
 2. Também procura o ZIP na pasta de dados, na pasta do notebook e na pasta pai.
 3. Na ausência do ZIP, utiliza o recorte congelado e verifica seu hash e a proveniência.
-4. Sem ambos, tenta o download oficial, que pode já ter mudado. Um hash divergente interrompe o experimento para impedir conclusões associadas a outro snapshot.
+4. Sem os arquivos locais, baixa o recorte congelado e sua proveniência da revisão fixa `1794f48a5eae6b4f4d1803fe98afab730169e7c0` deste repositório. Os hashes dos downloads são conferidos antes da leitura; um arquivo divergente interrompe a execução.
 
 Para forçar o recorte, sem mover ou alterar arquivos originais, defina `IBAMA_USAR_RECORTE=1` no ambiente antes da execução.
 
-No Colab, envie ou disponibilize o notebook, a pasta `dados` com o recorte e a pasta `fontes` com a proveniência, mantendo a estrutura. Após a publicação, clonar o repositório é outra opção. Não é necessário copiar scripts para o notebook: o código de análise e treinamento está em suas células.
+No Colab, basta abrir o notebook pelo link do README. As saídas estão salvas para leitura sem executar. Para reexecutar, rode as células em ordem: o carregamento obtém os arquivos de entrada automaticamente quando ausentes. Não é necessário montar o Google Drive, clonar o repositório nem copiar scripts. O ambiente de referência está em `../requirements.txt`; versões e hardware diferentes podem alterar os resultados numéricos.
 
 `manifesto_snapshot.json` registra entrada efetivamente usada, coorte, partições, hashes, configuração e ambiente. `dicionario_variaveis.csv` é um glossário operacional, não substitui o dicionário oficial.

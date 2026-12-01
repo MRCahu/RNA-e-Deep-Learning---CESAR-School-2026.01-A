@@ -1,8 +1,25 @@
 {
   "status": "aprovado_nas_verificacoes_executadas",
-  "notebook_sha256": "4777f3233e9eccff2172efaa0bc29a4fd13501f8040267cf2489f6064eb3e45f",
-  "total_verificacoes": 37,
+  "notebook_sha256": "8ee3bae748efee3be12b2c66142db5a26ede3909a2fffa2b9f0d26d1d586ef70",
+  "total_verificacoes": 38,
   "originais_locais_verificados": 6,
+  "validacao_portabilidade": {
+    "acuracia": 0.8798102054766979,
+    "ambiente": "kernel Python 3.11 limpo, diretório vazio; não é um runtime remoto do Colab",
+    "data_utc": "2026-12-01T13:20:48.114068+00:00",
+    "download_corrompido_rejeitado": true,
+    "download_publico_em_revisao_fixa": true,
+    "elegiveis": 164452,
+    "escopo": "Obtenção da entrada, preparação e inferência dos pesos já treinados. Treinamento integral validado na etapa anterior.",
+    "hashes_conferidos": true,
+    "perda": 0.2918198636756861,
+    "predicoes_e_escores_identicos": true,
+    "preprocessamento_identico": true,
+    "registros_brutos": 177212,
+    "reuso_local_sem_rede": true,
+    "sha256_codigo_carregamento": "3461f035293b9c8a7e8a58b277cf7a792c6359aaf10cc8069784001c17cb112b",
+    "treinamento_reexecutado_nesta_etapa": false
+  },
   "verificacoes": [
     {
       "verificacao": "Formato nbformat válido",
@@ -66,6 +83,11 @@
       "verificacao": "Reflexão após treinamento",
       "aprovada": true,
       "evidencia": "Seção 12"
+    },
+    {
+      "verificacao": "Prova de portabilidade corresponde ao carregamento entregue",
+      "aprovada": true,
+      "evidencia": "3461f035293b9c8a7e8a58b277cf7a792c6359aaf10cc8069784001c17cb112b"
     },
     {
       "verificacao": "Hash do recorte congelado",
